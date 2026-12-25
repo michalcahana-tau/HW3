@@ -1,19 +1,20 @@
 package il.ac.tau.cs.software1.polynomial;
 
+import java.util.Arrays;
+
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
 public class Polynomial {
-
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
-
+	private double[] coeffs;
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
 		// TODO (Question 1): implement
+		this.coeffs = new double[1];
 	}
-
 	/*
 	 * Creates a new polynomial with the given coefficients:
 	 * coefficients[i] is the coefficient of x^i.
@@ -23,6 +24,8 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		// TODO (Question 1): implement
+		double[] coefCopy = Arrays.copyOf(coefficients, coefficients.length);
+		this.coeffs = coefCopy; 
 	}
 
 	/*
@@ -31,7 +34,11 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		// TODO (Question 1): implement
-		return 0;
+		// first non-zero index from the back 
+		for (int i = this.coeffs.length - 1; i >= 0; i--) {
+			if (this.coeffs[i]!= 0.0){return i;} // returns degree at the index 
+		}
+		return 0; 
 	}
 
 	/*
@@ -42,7 +49,9 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 		// TODO (Question 1): implement
-		return 0.0;
+		double[] coefCopy = Arrays.copyOf(this.coeffs, this.coeffs.length);
+		if(n >= this.coeffs.length){return 0.0;} // avoids error 
+		else{return coefCopy[n]; }
 	}
 
 	/*
@@ -53,6 +62,11 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		// copy, increase the length as needed 
+		double[] setCopy = Arrays.copyOf(this.coeffs, Math.max(this.coeffs.length,n+1));
+		setCopy[n] = c; // assigns the new coefficient 
+		this.coeffs = setCopy;
+		// no return needed 
 	}
 
 	/*
@@ -62,7 +76,13 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+		double[] newCopy = Arrays.copyOf(this.coeffs, Math.max(this.coeffs.length, polynomial.coeffs.length));
+		for (int i = 0; i < newCopy.length; i++) {
+			if (i< polynomial.coeffs.length){
+				newCopy[i] = newCopy[i]+ polynomial.coeffs[i];
+			}
+		}
+		return new Polynomial(newCopy);
 	}
 
 	/*
@@ -71,16 +91,25 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] newCopy = Arrays.copyOf(this.coeffs,this.coeffs.length);
+		for (int i = 0; i < newCopy.length; i++) {
+			newCopy[i] = a*newCopy[i];
+		}
+		return new Polynomial(newCopy);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
+		double[] coeffs = this.coeffs;
+		double res = 0.0;
+		for (int i = 0; i < coeffs.length; i++) {
+			double xpow = Math.pow(x,i); //power by index 
+			res += (coeffs[i]*xpow);
+		}
 		// TODO (Question 4): implement
-		return 0.0;
+		return res;
 	}
 
 	/*
@@ -92,7 +121,16 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		if (this.getDegree() == 0){ return new Polynomial();}
+		else {
+			double [] poltagCoeffs = new double[this.coeffs.length - 1];
+			for (int i = 1; i < this.coeffs.length; i++) {
+				poltagCoeffs[i-1] = i*this.coeffs[i];
+				}
+			return new Polynomial(poltagCoeffs);
+			}
+			
+
 	}
 
 	/*
@@ -102,6 +140,10 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
-		return false;
+		Polynomial firstdev = this.getFirstDerivation();
+		Polynomial seconddev = firstdev.getFirstDerivation();
+
+		double firstvalue = firstdev.computePolynomial(x);
+		return (firstvalue == 0.0 && seconddev.computePolynomial(x) != 0.0);
 	}
 }
