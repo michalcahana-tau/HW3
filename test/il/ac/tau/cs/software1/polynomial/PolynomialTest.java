@@ -33,14 +33,6 @@ class PolynomialTest {
     }
 
     // ------------------------------------------------------------ Question 1
-    @Test   
-    void genericTest(){
-        Polynomial p2 = new Polynomial(new double[]{1.0, 2.0, 3.0});
-        Polynomial p3 = new Polynomial(new double[]{2.0, 4.0, 6.0});
-
-        Polynomial p4 = p2.adds(p3); // 3 + 6x + 9x^2
-        System.err.println(Arrays.toString(p4.coeffs));
-    }
     @Test
     void q1_coefficientsAndDegree() {
         Polynomial p = new Polynomial(new double[]{1.0, 2.0, 3.0}); // 1 + 2x + 3x^2
