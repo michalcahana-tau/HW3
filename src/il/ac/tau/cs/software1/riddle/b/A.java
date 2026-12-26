@@ -13,14 +13,16 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		/* complete */
+		new B(b, ""); // other.methodC(s)-> System.out.println(this.s1);
+
 	}
 
 	public void printA2() {
-		/* complete */ 
+		B.foo(this.b); // System.out.println(s2);
 	}
 
 	public static void printA3(A a) {
+		a.b.methodB(a.b);
 		/* complete */
 	}
 	
